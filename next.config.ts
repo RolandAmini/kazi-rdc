@@ -1,7 +1,20 @@
-import type { NextConfig } from "next";
+const withPWA = require("next-pwa")({
+  dest: "public",
+  register: true,
+  skipWaiting: true,
+});
 
-const nextConfig: NextConfig = {
-  /* config options here */
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  reactStrictMode: true,
+
+  // ⭐ IMPORTANT → Activer Turbopack proprement
+  turbopack: {},
+
+  // ⭐ Autoriser next-pwa à fonctionner sur la version Webpack fallback
+  experimental: {
+    optimizePackageImports: ["next-pwa"],
+  },
 };
 
-export default nextConfig;
+module.exports = withPWA(nextConfig);
